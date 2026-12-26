@@ -1,0 +1,21 @@
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata:
+  name: boutique-availability
+  namespace: monitoring
+  labels:
+    release: monitoring
+spec:
+  groups:
+    - name: boutique.availability
+      rules:
+        - alert: BoutiqueDeploymentUnavailable
+          expr: |
+            kube_deployment_status_replicas_available{namespace="boutique"}
+              < kube_deployment_spec_replicas{namespace="boutique"}
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "{{ $labels.deployment }} has fewer available replicas than desired"
+            description: "Deployment {{ $labels.deployment }} in {{ $labels.namespace }} has been below its desired availability for 2 minutes."
