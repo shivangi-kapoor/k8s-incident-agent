@@ -23,3 +23,5 @@ __pycache__/
 *.tfplan
 *.tfvars
 !*.tfvars.example
+agent/diagnosis-error.txt
+agent/gemini-models.json
