@@ -19,3 +19,15 @@ spec:
           annotations:
             summary: "{{ $labels.deployment }} has fewer available replicas than desired"
             description: "Deployment {{ $labels.deployment }} in {{ $labels.namespace }} has been below its desired availability for 2 minutes."
+        - alert: BoutiqueImagePullFailure
+          expr: |
+            kube_pod_container_status_waiting_reason{
+              namespace="boutique",
+              reason=~"ImagePullBackOff|ErrImagePull"
+            } == 1
+          for: 2m
+          labels:
+            severity: warning
+          annotations:
+            summary: "Image pull failure for {{ $labels.pod }}"
+            description: "Container {{ $labels.container }} cannot pull its image in namespace {{ $labels.namespace }}."

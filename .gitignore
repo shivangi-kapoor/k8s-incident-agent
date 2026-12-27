@@ -10,3 +10,16 @@
 *.key
 __pycache__/
 .venv/
+/apps/
+**/.venv/
+**/__pycache__/
+**/.env
+**/.env.*
+*.key
+*.pem
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+!*.tfvars.example

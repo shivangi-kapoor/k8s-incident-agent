@@ -1,0 +1,11 @@
+.venv/
+.git/
+__pycache__/
+.env
+.env.*
+*.json
+*.txt
+!requirements.txt
+*.pem
+*.key
+
